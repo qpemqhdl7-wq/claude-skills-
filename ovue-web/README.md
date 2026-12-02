@@ -6,6 +6,7 @@
 - `design-system/o-vue-web/MASTER.md` — 색상·폰트·간격 디자인 토큰
 
 ## 교체가 필요한 플레이스홀더 (`TODO` 주석으로 표시)
+- 진행 과정의 소요 기간 `○일` (1차 시안까지, 오픈까지)
 - 요금제 가격 (`000,000원`), 옵션 가격
 - 카카오톡 채널 링크, 전화번호, 이메일
 - 푸터 사업자 정보 (대표자, 사업자등록번호)
@@ -16,7 +17,7 @@
 ## 사용한 외부 컴포넌트
 - 강점(Why) 벤토 그리드: 21st.dev [bento grid 01](https://21st.dev/@avanishverma4/components/bento-grid-01) — React/framer-motion 원본을 정적 HTML + Motion(vanilla)으로 변환, O.Vue 디자인 토큰으로 재스타일
 - 히어로 휴대폰 프레임 SVG: 21st.dev [Hero Section with Device Mockups](https://21st.dev/@solaceui/components/hero-section-6)에서 가져옴
-- 진행 과정: 21st.dev [How It Works Timeline](https://21st.dev/@olewandowski1/components/how-it-works-2) — 아이콘 + 세로 연결선 타임라인을 정적 HTML로 변환. 왼쪽 고정 제목, 스크롤에 맞춰 그려지는 선, 3D 등장 효과 추가
+- 진행 과정: 일정 위주 한 줄 타임라인(상담 당일 → 자료 전달 → 1차 시안 → 오픈). 작업 방식 설명은 ‘밤에서 아침까지’ 섹션이 담당
 
 ## 폰트
 - 사이트 전체 폰트: **G마켓 산스** (Light 300 / Medium 500 / Bold 700) — 업체 제공 원본 OTF를 woff2로 변환해 `fonts/`에 포함 (외부 CDN 불필요)

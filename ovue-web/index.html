@@ -332,28 +332,21 @@ section{position:relative}
 .chips span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-weight:600;font-size:15px;color:var(--fg)}
 .chips span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary)}
 
-/* Process — vertical timeline (adapted from 21st.dev how-it-works-2) */
-.proc{display:grid;gap:40px}
-.proc-head h2{font-size:clamp(28px,5.2vw,44px);font-weight:800}
-.proc-head p{margin:16px 0 26px;color:var(--fg-muted);font-size:clamp(16px,2.2vw,18px);max-width:26em}
-@media (min-width:960px){.proc{grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start}.proc-head{position:sticky;top:120px}}
-.tl{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
-.tl-line{position:absolute;left:31px;top:40px;bottom:40px;width:2px;background:var(--border);border-radius:2px;overflow:hidden}
-.tl-line i{position:absolute;inset:0;background:linear-gradient(to bottom,var(--primary),#60A5FA);transform-origin:50% 0}
-.tl-step{position:relative;display:flex;gap:22px;align-items:flex-start}
-.tl-ic{position:relative;z-index:1;flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);color:var(--primary);box-shadow:var(--shadow-md)}
-.tl-ic .icon{width:26px;height:26px}
-.tl-ic b{position:absolute;top:-8px;right:-10px;min-width:28px;height:22px;padding:0 6px;border-radius:999px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;letter-spacing:.02em}
-.tl-body{flex:1;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;transition:border-color .2s,box-shadow .2s}
-.tl-body:hover{border-color:var(--primary-100);box-shadow:var(--shadow-md)}
-.tl-body h3{font-size:19px;margin-bottom:6px}
-.tl-body p{color:var(--fg-muted);font-size:15px}
-.tl-body .meta{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
-.tl-step.hot .tl-ic{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 12px 26px -10px rgba(37,99,235,.7)}
-.tl-step.hot .tl-ic b{background:#F97316}
-.tl-step.hot .tl-body{background:var(--primary);border-color:var(--primary);box-shadow:0 22px 40px -20px rgba(37,99,235,.7)}
-.tl-step.hot .tl-body h3{color:#fff}.tl-step.hot .tl-body p{color:#DBE6FE}.tl-step.hot .tl-body .meta{background:#fff;color:var(--primary-600)}
-@media (max-width:480px){.tl-ic{width:52px;height:52px;border-radius:15px}.tl-ic .icon{width:22px;height:22px}.tl-line{left:25px}.tl-step{gap:16px}.tl-body{padding:18px 18px}}
+/* Process — compact schedule strip */
+#process.section{padding:72px 0}
+.sch-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:36px}
+.sch-head h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+.sch-head p{color:var(--fg-muted);font-size:16px;margin:0}
+.sch{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.sch::before{content:"";position:absolute;left:8px;right:8px;top:7px;height:2px;background:linear-gradient(90deg,#22D3EE,#3B82F6 55%,#8B5CF6);opacity:.35;border-radius:2px}
+.sch li{position:relative;padding:34px 20px 0 0}
+.sch-dot{position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #3B82F6;box-shadow:0 0 0 4px var(--bg)}
+.sch li.hot .sch-dot{background:linear-gradient(135deg,#67E8F9,#3B82F6);border-color:transparent;box-shadow:0 0 0 4px var(--bg),0 0 14px rgba(59,130,246,.55)}
+.sch-when{display:inline-block;font-size:13px;font-weight:700;color:var(--primary);background:var(--primary-50);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.sch-when .ph{font-weight:700}
+.sch h3{font-size:19px;margin:0 0 6px}
+.sch p{color:var(--fg-muted);font-size:14.5px;margin:0}
+@media (max-width:767px){.sch{grid-template-columns:1fr;gap:22px}.sch::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:linear-gradient(180deg,#22D3EE,#3B82F6 55%,#8B5CF6)}.sch li{padding:0 0 0 34px}}
 
 /* Trust (after open) */
 .trust{background:linear-gradient(180deg,#0A1124 0%,#070B1A 100%);color:var(--dark-fg)}
@@ -922,33 +915,19 @@ body.on-hero .fab,body.on-hero .mbar{opacity:0;transform:translateY(16px);pointe
     </div>
   </section>
 
-  <!-- ===== PROCESS (vertical timeline adapted from 21st.dev "How It Works Timeline" by olewandowski1) ===== -->
+  <!-- ===== PROCESS — schedule at a glance (compact) ===== -->
   <section class="section alt" id="process" aria-labelledby="proc-title">
-    <div class="container proc">
-      <div class="proc-head" data-reveal>
-        <span class="eyebrow">Process</span>
-        <h2 id="proc-title">4단계면<br>오픈까지 끝</h2>
-        <p>고객님이 하실 일은 가지고 계신 자료를 보내주시는 것 하나입니다.</p>
-        <a href="#contact" class="btn btn-primary">1단계 무료 상담 신청하기 <svg class="icon"><use href="#i-arrow"/></svg></a>
+    <div class="container">
+      <div class="sch-head" data-reveal>
+        <div><span class="eyebrow">Schedule</span><h2 id="proc-title">상담부터 오픈까지</h2></div>
+        <p>준비하실 건 가지고 계신 자료뿐입니다.</p>
       </div>
-      <ol class="tl">
-        <span class="tl-line" aria-hidden="true"><i></i></span>
-        <li class="tl-step">
-          <span class="tl-ic"><svg class="icon"><use href="#i-chat"/></svg><b class="en">01</b></span>
-          <div class="tl-body"><h3>무료 상담</h3><p>상담을 신청하시면 담당자가 연락드려 필요한 구성과 견적을 함께 정합니다.</p><span class="meta">비용 없음</span></div>
-        </li>
-        <li class="tl-step">
-          <span class="tl-ic"><svg class="icon"><use href="#i-inbox"/></svg><b class="en">02</b></span>
-          <div class="tl-body"><h3>자료 전달</h3><p>로고, 사진, 소개 문구 등 있는 자료만 보내주세요. 없으면 함께 준비합니다.</p><span class="meta">카카오톡으로 간편하게</span></div>
-        </li>
-        <li class="tl-step hot">
-          <span class="tl-ic"><svg class="icon"><use href="#i-palette"/></svg><b class="en">03</b></span>
-          <div class="tl-body"><h3>1차 시안 확인</h3><p>자료를 바탕으로 기획 · 문구 · 디자인을 담은 1차 시안을 보여드립니다.</p><span class="meta">빠른 시안 전달</span></div>
-        </li>
-        <li class="tl-step">
-          <span class="tl-ic"><svg class="icon"><use href="#i-rocket"/></svg><b class="en">04</b></span>
-          <div class="tl-body"><h3>수정 후 오픈</h3><p>피드백을 반영해 다듬고 호스팅 · 도메인 연결까지 마친 뒤 오픈합니다.</p><span class="meta">오픈 전까지 수정</span></div>
-        </li>
+      <!-- TODO: ○일 자리에 실제 소요 기간을 넣어 주세요 -->
+      <ol class="sch" data-stagger3d="rise">
+        <li><span class="sch-dot"></span><span class="sch-when">당일</span><h3>무료 상담</h3><p>구성과 견적 확정</p></li>
+        <li><span class="sch-dot"></span><span class="sch-when">자료 준비되는 대로</span><h3>자료 전달</h3><p>로고 · 사진 · 소개글, 카톡으로</p></li>
+        <li class="hot"><span class="sch-dot"></span><span class="sch-when">자료 받은 뒤 <b class="ph">○일</b></span><h3>1차 시안</h3><p>기획 · 문구 · 디자인 확인</p></li>
+        <li><span class="sch-dot"></span><span class="sch-when">수정 후 <b class="ph">○일</b></span><h3>오픈</h3><p>도메인 연결 · 사용 안내서</p></li>
       </ol>
     </div>
   </section>
@@ -1169,15 +1148,6 @@ body.on-hero .fab,body.on-hero .mbar{opacity:0;transform:translateY(16px);pointe
         // (no pointer tilt: re-tilting a layer that holds the live water canvas forces a full re-composite every frame)
         scroll(animate(stg, { y: [0, 90], scale: [1, 0.94], opacity: [1, 0.6] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
       })();
-      // Process timeline: line draws with scroll, steps rise in 3D, icons pop
-      const tl = document.querySelector('.tl');
-      if (tl) {
-        scroll(animate('.tl-line i', { scaleY: [0, 1] }, { ease: 'linear' }), { target: tl, offset: ['start 75%', 'end 60%'] });
-        document.querySelectorAll('.tl-step').forEach(st => inView(st, () => {
-          animate(st.querySelector('.tl-body'), { opacity: [0, 1], x: [40, 0], rotateY: [-24, 0], transformPerspective: 1000 }, { duration: 0.8, ease: ease3 });
-          animate(st.querySelector('.tl-ic'), { scale: [0.4, 1.12, 1], rotate: [-20, 0] }, { duration: 0.6, ease: 'easeOut' });
-        }, { amount: 0.5 }));
-      }
       // Spinning 3D shapes (only while on screen)
       document.querySelectorAll('.cube, .torus').forEach((s, i) => {
         inView(s, () => { const isT = s.classList.contains('torus');
