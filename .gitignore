@@ -1,0 +1,3 @@
+# private contact details and the deploy build — never commit
+ovue-web/private/
+ovue-web/dist/
